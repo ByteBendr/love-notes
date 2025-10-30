@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages for You ♡</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff9a9e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 400px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        .heart-decoration {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            font-size: 50px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(15deg); }
+            50% { transform: translateY(-10px) rotate(15deg); }
+        }
+
+        h1 {
+            text-align: center;
+            color: #ff6b9d;
+            font-size: 26px;
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #ff8fb3;
+            font-size: 15px;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .message-box {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe8ec 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 3px solid #ffd6e0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-box::before {
+    content: '"';
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    font-size: 60px;
+    color: #ffc9d6;
+    font-family: 'Poppins', sans-serif;
+}
+
+.message-box::after {
+    content: '"';
+    position: absolute;
+    bottom: -10px;
+    right: 20px;
+    font-size: 60px;
+    color: #ffc9d6;
+    font-family: 'Poppins', sans-serif;
+}
+
+        .message-text {
+            color: #d6356b;
+            font-size: 18px;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        .button {
+            width: 100%;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8fb3 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 18px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .button:active {
+            transform: scale(0.95);
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.4);
+        }
+
+        .button.sparkle-effect {
+            animation: buttonSparkle 0.6s ease-out;
+        }
+
+        @keyframes buttonSparkle {
+            0%, 100% {
+                box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+            }
+            50% {
+                box-shadow: 0 10px 50px rgba(255, 107, 157, 0.8),
+                            0 0 20px rgba(255, 255, 255, 0.8),
+                            inset 0 0 20px rgba(255, 255, 255, 0.5);
+            }
+        }
+
+        .sparkles {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 20px;
+            animation: sparkle 1s ease-out forwards;
+        }
+
+        @keyframes sparkle {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-30px) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-60px) scale(0.5);
+            }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #ff8fb3;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heart-decoration">💕</div>
+        <h1>To My Favorite Person 💕</h1>
+        <p class="subtitle">A little love note, just for you</p>
+        
+        <div class="message-box">
+            <p class="message-text" id="message"></p>
+        </div>
+        
+        <button class="button" id="newMessageBtn">
+            <span>✨</span>
+            <span>Show Me Another</span>
+            <span>✨</span>
+        </button>
+        
+        <p class="footer">Made with love 💗</p>
+    </div>
+
+    <div class="sparkles" id="sparkles"></div>
+
+    <script>
+        const messages = [
+    "You make the world feel gentler just by being in it.",
+    "I love the way your smile sneaks into my thoughts all day.",
+    "Being with you feels like the coziest corner of the universe.",
+    "You make even small gestures feel unforgettable.",
+    "I love the way your laughter wraps around me like warmth.",
+    "Every time I see you, I feel a little lighter inside.",
+    "You’re the softest part of my day.",
+    "I love the quiet way you make my heart happy.",
+    "Being near you feels like breathing in calm.",
+    "I love how naturally your presence makes me smile.",
+    "You make ordinary moments feel full of wonder.",
+    "I love how your eyes make me feel understood.",
+    "Being with you makes every day feel worth it.",
+    "You have a way of making my heart feel at home.",
+    "I love how effortlessly we connect with each other.",
+    "You make me feel safe even in the chaos of life.",
+    "I love the little ways you show you care without words.",
+    "Being around you makes everything feel lighter.",
+    "You’re the reason I find joy in simple things.",
+    "I love the warmth your presence brings into my life.",
+    "You make me look forward to tomorrow just by existing.",
+    "Being with you feels like the most natural happiness.",
+    "I love the subtle ways you brighten my day.",
+    "You make my heart feel calm and alive at the same time.",
+    "I love how easy it is to just be myself with you.",
+    "Being with you makes life feel a little softer.",
+    "You’re the sweetest part of my every day.",
+    "I love how your presence turns quiet moments into memories.",
+    "You make the world feel kinder just by being here.",
+    "I love the way your voice lingers in my mind.",
+    "Being with you feels like the safest place I know.",
+    "You make me feel like I’ve found exactly where I belong.",
+    "I love the peace I feel when you hold my hand.",
+    "You make even ordinary days feel special.",
+    "Being with you is my favorite kind of calm.",
+    "I love the gentle way you make me feel loved.",
+    "You make my heart smile without even trying.",
+    "Being near you feels like everything is okay.",
+    "I love the soft joy that comes from thinking of you.",
+    "You make every moment together feel meaningful.",
+    "I love how your happiness feels like my own.",
+    "Being with you makes life feel less complicated.",
+    "You make the little things feel big and important.",
+    "I love how simply existing with you feels right.",
+    "You make my days brighter in the most subtle ways.",
+    "Being with you feels like coming home every time.",
+    "I love the way we can share quiet moments and still feel full.",
+    "You make me feel loved in the gentlest, truest way.",
+    "Being with you feels like the softest kind of joy.",
+    "I love how you make even mundane moments feel warm.",
+    "You make life feel like it’s meant to be savored.",
+    "Being with you is the simplest happiness I know.",
+    "I love the way my heart feels calm when I’m with you.",
+    "You make ordinary experiences feel precious.",
+    "Being with you feels like floating in a gentle light.",
+    "I love how your presence makes the world feel softer.",
+    "You make me feel calm, happy, and completely at ease.",
+    "Being near you is like a quiet hug for my heart.",
+    "I love the way your energy makes me feel alive.",
+    "You make me feel like I’m exactly where I should be.",
+    "Being with you is my favorite kind of ordinary.",
+    "I love how easily you make my day better.",
+    "You make the simplest things feel magical.",
+    "Being with you feels like breathing easy after holding my breath.",
+    "I love how natural our connection feels.",
+    "You make my heart feel full without needing words.",
+    "Being with you makes everything feel more meaningful.",
+    "I love the quiet comfort you bring into my life.",
+    "You make every day feel like a little gift.",
+    "Being near you feels like sunlight on a calm morning.",
+    "I love how your smile stays in my mind long after you’re gone.",
+    "You make life feel warmer and brighter just by being you.",
+    "Being with you feels like everything is exactly as it should be.",
+    "I love the soft way you make me feel understood.",
+    "You make my heart feel steady, safe, and happy.",
+    "Being with you makes even hard days easier to bear.",
+    "I love how your presence turns small moments into memories.",
+    "You make the world feel more beautiful without trying.",
+    "Being with you feels like the perfect kind of calm chaos.",
+    "I love how your laughter makes everything feel lighter.",
+    "You make ordinary places feel special just by being there.",
+    "Being near you is like a quiet celebration of happiness.",
+    "I love the way your touch feels comforting and real.",
+    "You make even brief moments together feel meaningful.",
+    "Being with you feels like my favorite kind of simplicity.",
+    "I love how naturally I feel happy around you.",
+    "You make life feel like it’s filled with gentle wonder.",
+    "Being with you is my favorite kind of easy happiness.",
+    "I love the way your kindness makes my heart feel full.",
+    "You make me feel cherished without needing to say a word.",
+    "Being near you feels like coming home to peace.",
+    "I love the way your presence lights up the quiet moments.",
+    "You make ordinary days feel a little brighter and warmer.",
+    "Being with you feels like finding the calm in everything.",
+    "I love how your smile makes everything else fade away.",
+    "You make me feel like the world is soft and welcoming.",
+    "Being with you is the gentlest kind of joy I’ve known.",
+    "I love the quiet happiness that comes just from being near you.",
+    "You make life feel sweeter without trying too hard.",
+    "Being with you is my favorite kind of calm and warmth combined.",
+    "I love the way you make my mornings brighter.",
+    "You make the little things feel extraordinary.",
+    "Being with you feels like my heart is exactly where it belongs.",
+    "I love how your hugs feel like the safest place on earth.",
+    "You make even rainy days feel sunny inside.",
+    "Being with you feels like time slows down in the best way.",
+    "I love how your smile lingers in my mind long after.",
+    "You make ordinary nights feel like little celebrations.",
+    "Being near you is like carrying a piece of sunshine in my pocket.",
+    "I love the calm energy you bring into my life.",
+    "You make every day feel like something to look forward to.",
+    "Being with you feels like finally finding where I belong.",
+    "I love how simple moments with you feel meaningful.",
+    "You make my heart feel full in the quietest ways.",
+    "Being with you is like a gentle breeze on a warm day.",
+    "I love how your presence makes everything feel lighter.",
+    "You make ordinary conversations feel so special.",
+    "Being with you feels like the coziest corner of life.",
+    "I love the small ways you show you care every day.",
+    "You make my heart feel peaceful and alive at the same time.",
+    "Being near you feels like a calm, steady heartbeat.",
+    "I love the warmth that radiates from you effortlessly.",
+    "You make even mundane days feel full of life.",
+    "Being with you feels like finding a soft spot in the world.",
+    "I love how your laughter makes my heart lighter.",
+    "You make every little detail about life more beautiful.",
+    "Being with you feels like living in the best dream.",
+    "I love the way your presence turns ordinary days into memories.",
+    "You make me feel safe, understood, and loved all at once.",
+    "Being with you feels like the most natural happiness imaginable.",
+    "I love how you make me feel calm, happy, and appreciated.",
+    "You make even simple moments feel unforgettable.",
+    "Being near you is like finding a quiet, happy sanctuary.",
+    "I love the way your eyes make me feel truly seen.",
+    "You make life feel soft, kind, and welcoming.",
+    "Being with you feels like the perfect kind of simplicity and joy.",
+    "I love how you make small moments feel magical.",
+    "You make my heart feel steady and content in the best way.",
+    "Being with you feels like home without having to say a word.",
+    "I love the quiet happiness I feel just from being with you.",
+    "You make life feel brighter, warmer, and better every day.",
+    "Being near you feels like carrying a piece of calm inside me.",
+    "I love how naturally everything feels when we’re together.",
+    "You make my heart feel full without needing grand gestures.",
+    "Being with you feels like the most genuine kind of joy.",
+    "I love how your presence turns simple moments into treasures.",
+    "You make ordinary life feel unexpectedly beautiful.",
+    "Being with you is like a soft, steady light in my life.",
+    "I love how everything feels better when you’re around.",
+    "You make my heart feel safe, happy, and completely at peace.",
+    "Being near you feels like the perfect calm after a busy day.",
+    "I love how small things feel bigger and better with you.",
+    "You make my world feel gentler and brighter every day.",
+    "Being with you is my favorite kind of natural happiness.",
+    "I love the quiet joy that fills me just from being with you.",
+    "You make everyday life feel soft, warm, and full of love.",
+    "Being near you feels like holding a small piece of happiness in my hands.",
+    "I love how your presence makes everything feel meaningful.",
+    "You make life feel softer, warmer, and calmer just by existing.",
+    "Being with you feels like the kind of peace I’ve always wanted.",
+    "I love how being around you feels so right and natural.",
+    "You make ordinary moments feel soft, special, and real.",
+    "Being with you feels like my heart is finally at rest.",
+    "I love how simply being with you makes everything better.",
+    "You make my days brighter, calmer, and sweeter without trying.",
+    "Being near you is the most comforting feeling in the world.",
+    "I love how your presence quietly makes everything feel okay.",
+    "You make even the smallest moments feel full of warmth.",
+    "Being with you feels like the perfect kind of gentle happiness.",
+    "I love the quiet, steady joy I feel just being with you.",
+    "You make ordinary life feel soft, special, and full of love.",
+    "Being with you feels like the most natural, comforting joy.",
+    "I love how your presence turns simple moments into happiness.",
+    "You make my heart feel calm, safe, and happy all at once.",
+    "Being near you feels like the softest kind of peace imaginable.",
+    "I love how being with you feels effortless, real, and perfect.",
+    "You make everyday life feel brighter, warmer, and softer.",
+    "Being with you feels like the most genuine happiness I’ve known.",
+    "I love the way your presence makes everything feel right.",
+    "You make simple moments feel soft, precious, and full of love.",
+    "Being near you is like having a gentle, steady light in my life.",
+    "You’re beautiful in the simplest, most effortless way.",
+    "I love how your beauty feels natural and timeless.",
+    "Every time I look at you, I’m reminded how lucky I am.",
+    "Your smile is perfect in a way that makes my heart skip.",
+    "You’re flawless to me, exactly as you are.",
+    "I love the way your presence makes everything feel brighter.",
+    "There’s a quiet elegance in the way you move and exist.",
+    "You’re breathtaking, but in the most real and gentle way.",
+    "I love how every little detail about you feels just right.",
+    "You’re perfectly you, and that’s all I could ever want.",
+    "Your beauty isn’t just outside; it’s in the way you make people feel.",
+    "Every glance at you reminds me how incredible you are.",
+    "You’re a masterpiece of simplicity and grace.",
+    "I love the effortless way you make everything around you feel better.",
+    "You’re stunning, not in a showy way, but in the way you naturally are.",
+    "I could get lost in your eyes and still find a million more reasons to love you.",
+    "You make perfection look easy, but it’s truly all you.",
+    "I love the quiet way your beauty shines without needing to try.",
+    "You’re the kind of beauty that makes ordinary moments magical.",
+    "Every part of you feels like it was made for this world, and I’m grateful it’s here with me.",
+    "You’re flawless in ways I could never put into words.",
+    "I love how perfectly you fit into my life, inside and out.",
+    "You’re radiant, but in a way that feels gentle and real.",
+    "Your beauty is the kind that doesn’t fade, it grows on me every day.",
+    "I love the way your presence makes everything feel more alive.",
+    "You’re perfect in ways I never thought possible.",
+    "I could spend forever admiring you and still find new things to love.",
+    "Your smile is my favorite kind of perfection.",
+    "You’re beautiful in a way that’s soft, honest, and unforgettable.",
+    "I love how effortlessly you captivate me without even trying.",
+    "You’re the kind of person whose beauty leaves an imprint on my heart."
+];
+
+
+
+        let currentIndex = -1;
+
+        function getRandomMessage() {
+            let newIndex;
+            do {
+                newIndex = Math.floor(Math.random() * messages.length);
+            } while (newIndex === currentIndex && messages.length > 1);
+            currentIndex = newIndex;
+            return messages[currentIndex];
+        }
+
+        function displayMessage() {
+            const messageEl = document.getElementById('message');
+            messageEl.classList.remove('fade-in');
+            void messageEl.offsetWidth;
+            messageEl.textContent = getRandomMessage();
+            messageEl.classList.add('fade-in');
+        }
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.textContent = ['✨', '💖', '💕', '⭐', '🌟'][Math.floor(Math.random() * 5)];
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            document.getElementById('sparkles').appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 1000);
+        }
+
+        document.getElementById('newMessageBtn').addEventListener('click', function(e) {
+            displayMessage();
+            
+            this.classList.add('sparkle-effect');
+            setTimeout(() => {
+                this.classList.remove('sparkle-effect');
+            }, 600);
+            
+            const rect = this.getBoundingClientRect();
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    createSparkle(
+                        rect.left + Math.random() * rect.width,
+                        rect.top + Math.random() * rect.height
+                    );
+                }, i * 100);
+            }
+        });
+
+        displayMessage();
+    </script>
+</body>
+</html>
